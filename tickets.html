@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Order Confirmation and Information Page -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page Title-->
+    <title>Elvis Live - Order Confirmation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Banner -->
+    <header>
+        <h1><a href="index.html">Elvis Live: Return of the King Tour</a></h1>
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="index.html">Choose Ticket Purchase</a>
+            <a href="tickets.html" class="active">Order Confirmation</a>
+        </nav>
+    </header>
+    <!-- Order Confirmation Banner -->
+    <section class="intro">
+        <h2 id="banner-heading">No Active Orders</h2>
+        <p id="banner-message">You haven't placed any orders yet. Visit the Choose Ticket Purchase page to place an order.</p>
+    </section>
+    <main class="confirmation-container">
+        <!-- Print Order Button and Cancel All Orders Button -->
+        <div class="action-bar">
+            <button type="button" id="print-button" class="action-button">Print Order Confirmation</button>
+            <button type="button" id="clear-all-buttons" class="action-button danger-button">Cancel All Orders</button>
+        </div>
+        <!-- Order Information Table -->
+         <div class="table-wrapper">
+        <table id="orders-table">
+            <caption>Order Confirmation & Ticket Information</caption>
+            <!-- Table headers -->
+            <thead>
+                <tr>
+                    <th><button type="button" class="sort-button" data-sort-key="orderNumber" data-sort-type="number" aria-label="Sort by Order number">Order # ↕</button></th>
+                    <th><button type="button" class="sort-button" data-sort-key="customer" data-sort-type="text" aria-label="Sort by Customer Name">Customer Name ↕</button></th>
+                    <th><button type="button" class="sort-button" data-sort-key="date" data-sort-type="date" aria-label="Sort by Ticket Date">Ticket Date ↕</button></th>
+                    <th>City & Venue</th>
+                    <th>Ticket Quantity</th>
+                    <th>Chosen Seats</th>
+                    <th>Chosen Perks</th>
+                    <th>Chosen Merchandise</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <!-- Customer and ticket information for orders -->
+            <tbody id="orders-tbody"></tbody>
+            <tfoot>
+                <!-- Combined ticket total of all orders -->
+                <tr>
+                    <td colspan="4"><strong>Total Tickets Reserved:</strong></td>
+                    <td id="total-tickets-cell" colspan="5"><strong>0</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        </div>
+    </main>
+    <!-- Javascript loads after page loads-->
+    <script src="script.js"></script>
+</body>
+</html>

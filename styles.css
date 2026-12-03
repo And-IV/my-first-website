@@ -1,0 +1,315 @@
+:root {
+    --elvis-blue: rgb(15, 37, 87);
+    --elvis-gold: rgb(212, 175, 55);
+    --seat-available: rgb(224, 231, 255);
+    --seat-selected: rgb(40, 167, 69);
+    --bg-light: rgb(244, 246, 249);
+}
+/* Primary universal page structure */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: rgb(34, 34, 34);
+    line-height: 1.6;
+    min-width: 300px;
+    overflow-wrap: break-word;
+}
+/* Universal page banner */
+header {
+    background-color: var(--elvis-blue);
+    color: white;
+    padding: 2rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 4px solid var(--elvis-gold);
+}
+/*  Page title in banner */
+header h1 a {
+    color: var(--elvis-gold);
+    text-decoration: none;
+}
+/* Navigation bar container */
+nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+}
+/* Individual navigation bar buttons */
+nav a {
+    width: 100%;
+    color: white;
+    text-decoration: none;
+    margin: auto;
+    font-weight: bold;
+    padding: 0.2rem 0.8rem;
+    border-radius: 4px;
+}
+/* Navigation bar user interactions */
+nav a.active, nav a:hover {
+    background-color: var(--elvis-gold);
+    color: var(--elvis-blue);
+}
+/* Page summary */
+.intro {
+    background-color: white;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgb(221, 221, 221);
+    text-align: center;
+}
+/* User input and updating display container */
+.booking-container {
+    display: flex;
+    gap: 2rem;
+    max-width: 1150px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    align-items: flex-start;
+}
+/* User interaction form */
+.form-column {
+    flex: 2;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-weight: bold;
+}
+/* Live updating current order */
+.summary-column {
+    flex: 1;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 2px solid var(--elvis-gold);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 1rem;
+}
+/* Order summary header */
+.summary-column h3 {
+    color: var(--elvis-blue);
+    border-bottom: 2px solid var(--elvis-gold);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#live-summary p {
+    margin-bottom: 0.6rem;
+}
+/* Form sections */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+}
+/* User information input boxes and selections */
+input[type="text"], input[type="email"], input[type="number"], select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid rgb(204, 204, 204);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+/* Order checkbox options */
+.checkbox-group div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+    margin-bottom: 0;
+}
+/* Seating map stage visual */
+.stage-banner {
+    background-color: rgb(51, 51, 51);
+    color: var(--elvis-gold);
+    text-align: center;
+    padding: 0.4rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+}
+/* Seating map buttons group */
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+/* Seating map each individual button */
+.seat-button {
+    padding: 0.6rem;
+    background-color: var(--seat-available);
+    border: 1px solid rgb(153, 153, 153);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+/* Currently selected seats */
+.seat-button.selected {
+    background-color: var(--seat-selected);
+    color: white;
+    border-color: rgb(30, 126, 52);
+}
+/* Currently unavailable seats */
+.seat-button.taken {
+    background-color: rgb(204, 204, 204);
+    color: rgb(102, 102, 102);
+    border-color: rgb(170, 170, 170);
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+/* Button styles */
+button[type="submit"], .action-button {
+    background-color: var(--elvis-blue);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    width: 100%;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.danger-button {
+    background-color: rgb(200, 35, 51);
+}
+/* Completed order table information and buttons container */
+.confirmation-container {
+    max-width: 1150px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+/* User print and cancel buttons */
+.action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+/* Submitted orders' ticket information table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+/* Table Title */
+caption {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+    color: var(--elvis-blue);
+}
+/* Table cell styling */
+th, td {
+    border: 1px solid rgb(221, 221, 221);
+    padding: 0.75rem;
+    text-align: left;
+}
+/* Table column headers */
+th {
+    background-color: var(--elvis-blue);
+    color: white;
+}
+/* Table sort buttons */
+.sort-button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+}
+/* Prevent table overflow on small windows */
+.table-wrapper {
+    overflow-x: auto;
+}
+/* Outline for keyboard focus */
+.action-button:focus-visible, .sort-button:focus-visible {
+    outline: 2px solid var(--elvis-gold);
+    outline-offset: 3px;
+}
+
+tfoot td {
+    background-color: rgb(238, 242, 247);
+    font-size: 1.1rem;
+}
+/* Organization and removal of specific items for printer-friendly view */
+@media print {
+    nav, .action-bar, .cancel-row-button,
+    #orders-table thead th:last-child, #orders-table tbody td:last-child
+    {
+        display: none;
+    }
+    header {
+        justify-content: center;
+    }
+}
+/* Small view breakpoints */
+@media (max-width:776px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center ;
+    }
+    nav {
+        flex-wrap: wrap;
+    }
+    .booking-container {
+        flex-direction: column;
+    }
+    .form-column {
+        width: 100%;
+    }
+    .summary-column {
+        position: static;
+        width: 100%;
+    }
+}
+/* large view breakpoints */
+@media (min-width:950px) {
+    header {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+    header h1 a {
+        text-align: left;
+    }
+    nav {
+        flex-direction: row;
+    }
+    nav a {
+        width: auto;
+        white-space: nowrap;
+    }
+    .action-bar {
+        justify-content: flex-end;
+    }
+}

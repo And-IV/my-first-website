@@ -1,0 +1,6 @@
+id,date,city,venue,notes
+1,2025-06-14,Memphis,Graceland Soundstage,Opening night of the summer tour
+2,2025-06-21,Nashville,Ryman Auditorium,Classic hits focus night
+3,2025-07-03,Las Vegas,The Presley Palace Theater,Holiday weekend showcase
+4,2025-07-12,Chicago,Mid-State Arena,Family-friendly matinee and evening show
+5,2025-07-26,New York,Madison Square Garden,Finale of the summer tour

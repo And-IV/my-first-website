@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Selection and submit order page for the Elvis Live Tour. users choose their tickets, options, and seats. Order is submitted with button at end -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elvis Live: The Return of the King</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Banner -->
+    <header>
+        <h1><a href="index.html">Elvis Live: Return of the King Tour</a></h1>
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="index.html" class="active">Choose Ticket Purchase</a>
+            <a href="tickets.html">Order Confirmation</a>
+        </nav>
+    </header>
+    <!-- Instructions for users -->
+    <section class="intro">
+        <h2>Book Your Concert Tickets</h2>
+        <p>Enter your contact details. Select one ticket from the tour dates listed.</p>
+        <p>Choose your seating and optional add-ons</p>
+    </section>
+    <!-- Container for user order form -->
+    <main class="booking-container">
+        <form id="ticket-form" class="form-column" novalidate>
+        <!-- User inputs personal information -->
+        <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" required placeholder="e.g., John Smith">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="e.g., elvisfan@outlook.com">
+        </div>
+        <!-- Dropdown menu for ticket city & date -->
+        <div class="form-group">
+            <label for="concert-select">Pick Concert Date and City</label>
+            <select id="concert-select" required>
+                <option value="">-- Select a Tour Show --</option>
+                <option value="06-14-2025|Memphis|Graceland Soundstage">06-14-2025 - Memphis (Graceland Soundstage) — Opening night of the summer tour</option>
+                <option value="06-21-2025|Nashville|Ryman Auditorium">06-21-2025 - Nashville (Ryman Auditorium) — Classic hits focus night</option>
+                <option value="07-03-2025|Las Vegas|The Presley Palace Theater">07-03-2025 - Las Vegas (The Presley Palace Theater) — Holiday weekend showcase</option>
+                <option value="07-12-2025|Chicago|Mid-State Arena">07-12-2025 - Chicago (Mid-State Arena) — Family-friendly matinee and evening show</option>
+                <option value="07-26-2025|New York City|Madison Square Garden">07-26-2025 - New York City (Madison Square Garden) — Finale of the summer tour</option>
+            </select>
+        </div>
+        <!-- Input for ticket count -->
+        <div class="form-group">
+            <label for="ticket-count">Number of Tickets (1-10):</label>
+            <input type="number" id="ticket-count" min="1" max="10" value="1" required>
+        </div>
+        <!-- Seat layout with clickable seats for user to choose venue seats - same number as tickets -->
+        <div class="form-group">
+            <label>Seating Map (Select <span id="seats-needed">1 seat</span>)</label>
+            <div class="stage-banner">STAGE</div>
+            <div id="seating-map" class="seat-grid"></div>
+        </div>
+        <!-- Checkboxes for optional perks and merchandise -->
+        <div class="form-group checkbox-group">
+            <label>Optional Perks & Merchandise</label>
+            <div>
+                <input type="checkbox" id="chk-vip" class="addon-chk" value="VIP Backstage Pass" data-type="perk">
+                <label for="chk-vip">Perk: VIP Backstage Pass</label>
+            </div>
+            <div>
+                <input type="checkbox" id="chk-parking" class="addon-chk" value="Preferred Venue Parking" data-type="perk">
+                <label for="chk-parking">Perk: Preferred Venue Parking</label>
+            </div>
+            <div>
+                <input type="checkbox" id="chk-merch-scarf" class="addon-chk" value="Signature Gold Scarf" data-type="merch">
+                <label for="chk-merch-scarf">Merch: Signature Gold Scarf</label>
+            </div>
+            <div>
+                <input type="checkbox" id="chk-merch-shirt" class="addon-chk" value="1968 Comeback T-Shirt" data-type="merch">
+                <label for="chk-merch-shirt">Merch: 1968 Comeback T-Shirt</label>
+            </div>
+        </div>
+        <!-- Button for user to submit order and go to confirmation page -->
+        <button type="submit" id="submit-button">Complete Ticket Order</button>
+        </form>
+        <!-- Live updating column for displaying user's information and chosen items -->
+        <aside class="summary-column">
+            <h3>Live Order Summary</h3>
+            <div id="live-summary">
+                <p><strong>Name:</strong> <span id="sum-name">Not entered</span></p>
+                <p><strong>Email:</strong> <span id="sum-email">Not entered</span></p>
+                <p><strong>Date & City:</strong> <span id="sum-concert">None selected</span></p>
+                <p><strong>Ticket Quantity:</strong> <span id="sum-qty">1</span></p>
+                <p><strong>Selected Seats:</strong> <span id="sum-seats">None</span></p>
+                <p><strong>Checked Options:</strong> <span id="sum-addons">None</span></p>
+            </div>
+        </aside>
+    </main>
+    <!-- Javascript is loaded after webpage -->
+    <script src="script.js"></script>
+</body>
+</html>
